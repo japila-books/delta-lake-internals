@@ -22,10 +22,14 @@ val spark = SparkSession
 
 ```text
 ./bin/spark-shell \
-  --packages io.delta:delta-spark_2.13:{{ delta.version }} \
+  --packages io.delta:delta-spark_2.13:{{ delta.version }},org.slf4j:slf4j-api:2.0.20 \
   --conf spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension \
   --conf spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog
 ```
+
+??? warning "SLF4J API Module"
+    `--packages ...,org.slf4j:slf4j-api:2.0.20` is not stricly required.
+    I found it useful when running Delta Lake built directly from the sources.
 
 ## Version { #VERSION }
 
