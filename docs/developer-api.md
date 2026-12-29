@@ -1,3 +1,3 @@
 # Developer API
 
-[TAGS]
+<!-- material/tags -->
