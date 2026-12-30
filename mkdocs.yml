@@ -163,8 +163,7 @@ extra:
     docs: https://spark.apache.org/docs/4.3.0
   # https://squidfunk.github.io/mkdocs-material/reference/#setting-the-page-status
   status:
-    new: New in 3.0.0
-    new_320: New in 3.2.0
+    new_350: New in 3.5.0
   # https://squidfunk.github.io/mkdocs-material/setup/setting-up-tags/#tag-icons-and-identifiers
   tags:
     DeveloperApi: developerapi

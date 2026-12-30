@@ -14,7 +14,8 @@
 * [Delta SQL](../sql/index.md)
 * [Developer API](../DeltaTable.md)
 * [Generated Columns](../generated-columns/index.md)
-* [Identity Columns](../identity-columns/index.md) <sup>3.3.0</sup>
+* [Identity Columns](../identity-columns/index.md)
+* [Native S3 Conditional Writes](../native-s3-conditional-writes/index.md) <sup>4.5.0</sup>
 * [Spark SQL integration with support for batch and streaming queries](../spark-connector/DeltaDataSource.md)
 * [Table Constraints](../constraints/index.md)
 * [Time Travel](../time-travel/index.md)

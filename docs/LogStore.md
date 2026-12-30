@@ -13,7 +13,7 @@
 
 ## Contract
 
-### <span id="isPartialWriteVisible"> isPartialWriteVisible
+### isPartialWriteVisible { #isPartialWriteVisible }
 
 ```java
 Boolean isPartialWriteVisible(
@@ -25,7 +25,7 @@ Used when:
 
 * `LogStoreAdaptor` is requested to [isPartialWriteVisible](storage/LogStoreAdaptor.md#isPartialWriteVisible)
 
-### <span id="listFrom"> listFrom
+### listFrom { #listFrom }
 
 ```java
 Iterator<FileStatus> listFrom(
@@ -37,7 +37,7 @@ Used when:
 
 * `LogStoreAdaptor` is requested to [listFrom](storage/LogStoreAdaptor.md#listFrom)
 
-### <span id="read"> read
+### read { #read }
 
 ```java
 CloseableIterator<String> read(
@@ -49,7 +49,7 @@ Used when:
 
 * `LogStoreAdaptor` is requested to [read](storage/LogStoreAdaptor.md#read) and [readAsIterator](storage/LogStoreAdaptor.md#readAsIterator)
 
-### <span id="resolvePathOnPhysicalStorage"> resolvePathOnPhysicalStorage
+### resolvePathOnPhysicalStorage { #resolvePathOnPhysicalStorage }
 
 ```java
 Path resolvePathOnPhysicalStorage(
@@ -61,7 +61,7 @@ Used when:
 
 * `LogStoreAdaptor` is requested to [resolvePathOnPhysicalStorage](storage/LogStoreAdaptor.md#resolvePathOnPhysicalStorage)
 
-### <span id="write"> write
+### Write Actions to Delta Log { #write }
 
 ```java
 void write(

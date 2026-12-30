@@ -3,6 +3,7 @@ nav:
   - index.md
   - Features:
     - features/index.md
+    - Native S3 Conditional Writes: native-s3-conditional-writes
     - Catalog-Managed Tables: catalog-managed-tables
     - Unity Catalog Support: unity-catalog
     - Append-Only Tables: append-only-tables

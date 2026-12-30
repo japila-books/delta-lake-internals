@@ -5,7 +5,7 @@ subtitle: Delta Lake on Spark SQL
 
 # Spark Connector V1
 
-**Delta Connector** (_Spark Connector for Delta Lake_) is an extension of Spark SQL (based on [Connector API]({{ book.spark_sql }}/connector)) to support batch and streaming queries over delta tables.
+**Delta Spark Connector** (_Spark Connector for Delta Lake_) is an extension of Spark SQL (based on [Connector API]({{ book.spark_sql }}/connector)) to support batch and streaming queries over delta tables.
 
 ```scala
 val rawDeltaTable = spark
