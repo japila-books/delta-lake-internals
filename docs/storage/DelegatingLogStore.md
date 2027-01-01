@@ -1,6 +1,14 @@
 # DelegatingLogStore
 
-`DelegatingLogStore` is the default [LogStore](LogStore.md).
+`DelegatingLogStore` is the default [LogStore](LogStore.md) that [dynamically resolves the `LogStore` to handle file system operations](#getDelegate) (based on the URI scheme).
+
+`DelegatingLogStore` requires that [io.delta.storage.LogStore](../LogStore.md) is available at runtime.
+
+??? info "Two LogStore classes at play"
+    There are two classes with the same name `LogStore`:
+
+    1. Developer-focused [io.delta.storage.LogStore](../LogStore.md)
+    2. Internal [org.apache.spark.sql.delta.storage.LogStore](LogStore.md) (that `DelegatingLogStore` implements)
 
 ## Creating Instance
 
@@ -12,7 +20,16 @@
 
 * `LogStore` utility is used to [createLogStoreWithClassName](LogStore.md#createLogStoreWithClassName)
 
-## <span id="defaultLogStore"> Default LogStore
+## Supported Schemes
+
+Storage Provider | URI Scheme
+-|-
+ <span id="s3Schemes"> [Amazon S3](https://aws.amazon.com/s3/) | `s3://`, `s3a://`, `s3n://`
+ <span id="azureSchemes"> Microsoft Azure | `abfs://`, `abfss://`, `adl://`, `wasb://`, `wasbs://`
+ <span id="gsSchemes"> [Google Cloud Storage](https://cloud.google.com/storage) | `gs://`
+ <span id="gfsSchemes"> [Tencent Cloud GooseFS](https://www.tencentcloud.com/products/goosefs) | `gfs://`
+
+## Default LogStore { #defaultLogStore }
 
 ```scala
 defaultLogStore: LogStore
@@ -23,65 +40,80 @@ defaultLogStore: LogStore
 ??? note "Lazy Value"
     `defaultLogStore` is a Scala **lazy value** to guarantee that the code to initialize it is executed once only (when accessed for the first time) and the computed value never changes afterwards.
 
-## <span id="schemeToLogStoreMap"> LogStore by Scheme Lookup Table
+## LogStore by Scheme Lookup Table { #schemeToLogStoreMap }
 
 ```scala
 schemeToLogStoreMap: Map[String, LogStore]
 ```
 
-`DelegatingLogStore` uses an internal registry of [LogStore](LogStore.md)s by scheme for [looking them up once created](#schemeBasedLogStore).
+`DelegatingLogStore` uses an internal registry of [LogStore](LogStore.md)s by scheme for [reusability](#schemeBasedLogStore).
 
-## <span id="getDelegate"> Looking Up LogStore Delegate by Path
+## Resolve LogStore for Path (URI Scheme) { #getDelegate }
 
 ```scala
 getDelegate(
-  path: Path): LogStore
+  path: Path): LogStore // (1)!
+getDelegate(
+  path: Path,
+  conf: Configuration): LogStore
 ```
 
-`getDelegate` is a mere alias of [schemeBasedLogStore](#schemeBasedLogStore).
+1. Uses the active session's Hadoop `Configuration` if available or this [hadoopConf](#hadoopConf)
 
-### <span id="schemeBasedLogStore"> schemeBasedLogStore
+`getDelegate` determines the scheme component (of the URI) of the given `path`.
 
-```scala
-schemeBasedLogStore(
-  path: Path): LogStore
-```
+If the scheme is undefined, `getDelegate` returns the [default LogStore](#defaultLogStore).
 
-`schemeBasedLogStore` takes the scheme component (of the URI) of the given path.
+Otherwise, `getDelegate` checks out whether a custom [LogStore](../LogStore.md) implementation is configured in the active session's `SparkConf`.
+`getDelegate` uses a [scheme-specific `spark.delta.logStore.[scheme].impl` configuration property](LogStore.md#logStoreSchemeConfKey) (and accepts keys with and without the `spark.` prefix for backward compatibility).
 
-If undefined, `schemeBasedLogStore` gives the [defaultLogStore](#defaultLogStore).
+If no scheme-specific `spark.delta.logStore.[scheme].impl` configuration property is defined, `getDelegate` determines the class name as follows (in order):
 
-For a scheme defined, `schemeBasedLogStore` looks it up in the [schemeToLogStoreMap](#schemeToLogStoreMap) registry and returns it when found.
+1. For a [S3 scheme](#s3Schemes) with [supportsNativeS3](#supportsNativeS3), [io.delta.storage.S3LogStore](S3LogStore.md) is used.
+2. [Default `LogStore` for the supported URIs](DelegatingLogStore.md#getDefaultLogStoreClassName).
+3. [io.delta.storage.HDFSLogStore](HDFSLogStore.md)
 
-Otherwise, `schemeBasedLogStore` [creates a LogStore](#createLogStore) based on the following (in the order):
+Unless already in this [logStoreMap](#logStoreMap), `getDelegate` [creates the LogStore](#createLogStore) (for the class name).
 
-1. [Scheme-specific configuration key](LogStore.md#logStoreSchemeConfKey) to look up the class name of the `LogStore` in the `SparkConf`
-1. [Default LogStore class name](#getDefaultLogStoreClassName) for the scheme
-1. Uses the [defaultLogStore](#defaultLogStore)
-
-`schemeBasedLogStore` registers the `LogStore` in the [schemeToLogStoreMap](#schemeToLogStoreMap) registry for future lookups.
-
-`schemeBasedLogStore` prints out the following INFO message to the logs:
+If the `LogStore` is a [S3SingleDriverLogStore](S3SingleDriverLogStore.md), `getDelegate` logs the following WARN message:
 
 ```text
-LogStore [className] is used for scheme [scheme]
+Native S3 conditional writes are unavailable for scheme [scheme];
+using S3SingleDriverLogStore, which cannot coordinate concurrent drivers.
+Use a supported Hadoop S3A filesystem with conditional creation enabled.
 ```
 
-### <span id="getDefaultLogStoreClassName"> Default LogStore (Class Name) for Scheme
+`getDelegate` logs the following INFO message:
+
+```text
+LogStore [actualLogStoreClassName] is used for scheme [scheme]
+```
+
+In the end, `getDelegate` registers the `LogStore` in the [logStoreMap](#logStoreMap) registry for future lookups.
+
+---
+
+`getDelegate` is used when:
+
+* `DelegatingLogStore` is requested to [isPartialWriteVisible](#isPartialWriteVisible), [listFrom](#listFrom), [read](#read), [readAsIterator](#readAsIterator), [resolvePathOnPhysicalStorage](#resolvePathOnPhysicalStorage), [write](#write)
+
+## Default LogStore (Class Name) for Scheme { #getDefaultLogStoreClassName }
 
 ```scala
 getDefaultLogStoreClassName(
   scheme: String): Option[String]
 ```
 
-`getDefaultLogStoreClassName` returns the class name of the [LogStore](LogStore.md) for a given `scheme` or `None` (undefined).
+`getDefaultLogStoreClassName` returns the class name of the [LogStore](LogStore.md) for a given `scheme` or `None` for [unsupported URI schemes](#supported-schemes).
 
-Schemes  | Class Name
----------|---------
- `s3`, `s3a`, `s3n` | [S3SingleDriverLogStore](S3SingleDriverLogStore.md)
- `abfs`, `abfss`, `adl`, `wasb`, `wasbs` | `AzureLogStore`
+URI Scheme | Class Name
+-|-
+ `s3://`, `s3a://`, `s3n://` | [io.delta.storage.S3SingleDriverLogStore](S3SingleDriverLogStore.md)
+ `abfs://`, `abfss://`, `adl://`, `wasb://`, `wasbs://` | `io.delta.storage.AzureLogStore`
+ `gs://` | `io.delta.storage.GCSLogStore`
+ `gfs://` | `io.delta.storage.GooseFSLogStore`
 
-## <span id="createLogStore"> Creating LogStore
+## Creating LogStore { #createLogStore }
 
 ```scala
 createLogStore(
@@ -93,3 +125,16 @@ createLogStore(
 `createLogStore` is used when:
 
 * `DelegatingLogStore` is requested to [schemeBasedLogStore](#schemeBasedLogStore) and [defaultLogStore](#defaultLogStore)
+
+## Logging
+
+Enable `ALL` logging level for `org.apache.spark.sql.delta.storage.DelegatingLogStore` logger to see what happens inside.
+
+Add the following line to `conf/log4j2.properties`:
+
+```text
+logger.DelegatingLogStore.name = org.apache.spark.sql.delta.storage.DelegatingLogStore
+logger.DelegatingLogStore.level = all
+```
+
+Refer to [Logging](../logging.md).

@@ -7,7 +7,7 @@
 
 `S3SingleDriverLogStore` is a [BaseS3LogStore](BaseS3LogStore.md).
 
-??? note "Multi-Driver Concurrent Writes"
+??? warning "Multi-Driver Concurrent Writes"
     `S3SingleDriverLogStore` is a compatibility fallback, not the recommended configuration, used for S3 locations with no [Native S3 Conditional Writes](../native-s3-conditional-writes/index.md).
 
 ## Creating Instance
