@@ -1,5 +1,27 @@
 # DeltaErrorsBase
 
+## checkCatalogManagedTableOperationAllowed { #checkCatalogManagedTableOperationAllowed }
+
+```scala
+checkCatalogManagedTableOperationAllowed(
+  operation: String,
+  snapshot: SnapshotDescriptor,
+  catalogTableOpt: Option[CatalogTable]): Unit
+```
+
+`checkCatalogManagedTableOperationAllowed`...FIXME
+
+Operation | Source Command
+-|-
+ `DATA_CLEANUP`        | [VACUUM](./commands/vacuum/VacuumCommand.md#gc)
+ `DATA_REORGANIZATION` | [REORG](./commands/reorg/DeltaReorgTableCommand.md)
+ `DATA_REORGANIZATION` | [OPTIMIZE](./commands/optimize/OptimizeTableCommand.md)
+ `DATA_REORGANIZATION` | [WriteIntoDelta](./commands/WriteIntoDelta.md#writeAndReturnCommitData)
+ `DATA_REORGANIZATION` | [RemoveColumnMappingCommand](./commands/alter/RemoveColumnMappingCommand.md)
+ `DATA_REORGANIZATION` | [Auto Compaction](./auto-compaction/index.md)
+ `GENERATE_SYMLINK_FORMAT_MANIFEST` | [GenerateSymlinkManifestImpl](./post-commit-hooks/GenerateSymlinkManifest.md)<ul><li>[generateFullManifest](./post-commit-hooks/GenerateSymlinkManifest.md#generateFullManifest)<li>[Execute Post-Commit Hook](./post-commit-hooks/GenerateSymlinkManifest.md#run)</ul>
+ `METADATA_CLEANUP` | [MetadataCleanup](./log-cleanup/MetadataCleanup.md)<ul><li>[Clean Up Expired Logs](./log-cleanup/MetadataCleanup.md#cleanUpExpiredLogs)<li>[doLogCleanup](./log-cleanup/MetadataCleanup.md#doLogCleanup)</ul>
+
 ## clusteringTablePreviewDisabledException { #clusteringTablePreviewDisabledException }
 
 ```scala

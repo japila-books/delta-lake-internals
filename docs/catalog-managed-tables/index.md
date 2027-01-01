@@ -2,7 +2,8 @@
 
 **Catalog-Managed Tables** are delta tables that are managed by a catalog.
 
-The storage location of catalog-managed delta tables is fully owned by a catalog, and thus they are often referred to as **Catalog-Owned Tables**.
+??? note "Catalog-Owned Tables"
+    The storage location of catalog-managed delta tables is fully managed (_owned_) by a catalog and that is why they were previously known as **Catalog-Owned Tables**.
 
 Catalog-managed tables are supported with [Unity Catalog](../AbstractDeltaCatalog.md#isUnityCatalog) only.
 
@@ -10,6 +11,8 @@ Catalog-managed tables are created with [CatalogOwnedTableFeature](CatalogOwnedT
 
 * Per delta table, using [delta.feature.catalogManaged](../table-features/TableFeatureProtocolUtils.md#FEATURE_PROP_PREFIX) table property
 * Globally, using [spark.databricks.delta.properties.defaults.feature.catalogManaged](CatalogOwnedTableUtils.md#defaultCatalogOwnedEnabled) configuration property
+
+A delta table is a catalog-managed table when the [SnapshotDescriptor](../SnapshotDescriptor.md) has [isCatalogManaged](../SnapshotDescriptor.md#isCatalogManaged) property enabled.
 
 [AbstractDeltaCatalog](../AbstractDeltaCatalog.md) can create catalog-managed delta tables when executed with [Unity Catalog](../AbstractDeltaCatalog.md#isUnityCatalog) and the table type is [MANAGED](../AbstractDeltaCatalog.md#managed-tables).
 

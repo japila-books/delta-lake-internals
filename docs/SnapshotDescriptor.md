@@ -57,6 +57,29 @@ Used when:
 * [Snapshot](Snapshot.md)
 * [TahoeFileIndex](TahoeFileIndex.md)
 
+## <span id="isCatalogOwned"> isCatalogManaged { #isCatalogManaged }
+
+```scala
+isCatalogManaged: Boolean
+```
+
+`isCatalogManaged` is enabled (`true`) when all the following hold:
+
+1. This [version](#version) is at least `0`.
+2. [CatalogManagedTableFeature](catalog-managed-tables/CatalogManagedTableFeature.md) table feature is among the [reader and writer features](./table-features/TableFeatureSupport.md#readerAndWriterFeatureNames) (of this [Protocol](#protocol)).
+
+---
+
+`isCatalogManaged` is used when:
+
+* `DeltaErrorsBase` is requested to [checkCatalogManagedTableOperationAllowed](DeltaErrorsBase.md#checkCatalogManagedTableOperationAllowed)
+* `Snapshot` is requested to [ensureCommitFilesBackfilled](Snapshot.md#ensureCommitFilesBackfilled)
+* `SnapshotManagement` is requested to [getUpdatedSnapshot](SnapshotManagement.md#getUpdatedSnapshot) and [populateCommitCoordinator](SnapshotManagement.md#populateCommitCoordinator)
+* `CreateDeltaTableCommand` is requested to [replaceMetadataIfNecessary](./commands/create-table/CreateDeltaTableCommand.md#replaceMetadataIfNecessary)
+* `CatalogManagedTableUtils` is requested to [populateTableCommitCoordinatorFromCatalog](./catalog-managed-tables/CatalogManagedTableUtils.md#populateTableCommitCoordinatorFromCatalog), [validatePropertiesForAlterTableSetPropertiesDeltaCommand](./catalog-managed-tables/CatalogManagedTableUtils.md#validatePropertiesForAlterTableSetPropertiesDeltaCommand), [validatePropertiesForAlterTableUnsetPropertiesDeltaCommand](./catalog-managed-tables/CatalogManagedTableUtils.md#validatePropertiesForAlterTableUnsetPropertiesDeltaCommand), [validatePropertiesForCreateDeltaTableCommand](./catalog-managed-tables/CatalogManagedTableUtils.md#validatePropertiesForCreateDeltaTableCommand)
+* `CoordinatedCommitsUtils` is requested to [backfillWhenCoordinatedCommitsDisabled](./coordinated-commits/CoordinatedCommitsUtils.md#backfillWhenCoordinatedCommitsDisabled) and [commitFilesIterator](./coordinated-commits/CoordinatedCommitsUtils.md#commitFilesIterator)
+* `TransactionHelper` is requested to [createCoordinatedCommitsStats](TransactionHelper.md#createCoordinatedCommitsStats) and [readSnapshotTableCommitCoordinatorClientOpt](TransactionHelper.md#readSnapshotTableCommitCoordinatorClientOpt)
+
 ## Table Schema { #schema }
 
 ```scala
@@ -75,29 +98,3 @@ schema: StructType
 * `TahoeLogFileIndex` is requested to [getSnapshot](TahoeLogFileIndex.md#getSnapshot)
 * `DeltaDataSource` is requested for the [source schema](spark-connector/DeltaDataSource.md#sourceSchema) and [createSource](spark-connector/DeltaDataSource.md#createSource)
 * `DeltaSourceBase` is requested for the [table schema](spark-connector/DeltaSourceBase.md#schema), [checkColumnMappingSchemaChangesOnStreamStartOnce](spark-connector/DeltaSourceBase.md#checkColumnMappingSchemaChangesOnStreamStartOnce) (for reporting purposes)
-
-## isCatalogOwned { #isCatalogOwned }
-
-```scala
-isCatalogOwned: Boolean
-```
-
-`isCatalogOwned` is enabled (`true`) when all the following holds:
-
-1. [version](#version) is at least `0`
-1. [CatalogOwnedTableFeature](catalog-managed-tables/CatalogOwnedTableFeature.md) is among the [reader and writer features](./table-features/TableFeatureSupport.md#readerAndWriterFeatureNames) (of this [Protocol](#protocol))
-
----
-
-`isCatalogOwned` is used when:
-
-* `OptimisticTransactionImpl` is requested to [isUCManagedTable](OptimisticTransactionImpl.md#isUCManagedTable)
-* `Snapshot` is requested to [ensureCommitFilesBackfilled](Snapshot.md#ensureCommitFilesBackfilled)
-* `SnapshotManagement` is requested to [getUpdatedSnapshot](SnapshotManagement.md#getUpdatedSnapshot) and [populateCommitCoordinator](SnapshotManagement.md#populateCommitCoordinator)
-* `CreateDeltaTableCommand` is requested to [replaceMetadataIfNecessary](./commands/create-table/CreateDeltaTableCommand.md#replaceMetadataIfNecessary)
-* `DeltaReorgTableCommand` command is [executed](./commands/reorg/DeltaReorgTableCommand.md#run)
-* `OptimizeTableCommand` command is [executed](./commands/optimize/OptimizeTableCommand.md#run)
-* `VacuumCommand` command is [executed](./commands/vacuum/VacuumCommand.md#run)
-* `CatalogOwnedTableUtils` is requested to [populateTableCommitCoordinatorFromCatalog](./catalog-managed-tables/CatalogOwnedTableUtils.md#populateTableCommitCoordinatorFromCatalog), [validatePropertiesForAlterTableSetPropertiesDeltaCommand](./catalog-managed-tables/CatalogOwnedTableUtils.md#validatePropertiesForAlterTableSetPropertiesDeltaCommand), [validatePropertiesForAlterTableUnsetPropertiesDeltaCommand](./catalog-managed-tables/CatalogOwnedTableUtils.md#validatePropertiesForAlterTableUnsetPropertiesDeltaCommand) and [validatePropertiesForCreateDeltaTableCommand](./catalog-managed-tables/CatalogOwnedTableUtils.md#validatePropertiesForCreateDeltaTableCommand)
-* `CoordinatedCommitsUtils` is requested to [backfillWhenCoordinatedCommitsDisabled](./coordinated-commits/CoordinatedCommitsUtils.md#backfillWhenCoordinatedCommitsDisabled) and [commitFilesIterator](./coordinated-commits/CoordinatedCommitsUtils.md#commitFilesIterator)
-* `TransactionHelper` is requested to [createCoordinatedCommitsStats](TransactionHelper.md#createCoordinatedCommitsStats) and [readSnapshotTableCommitCoordinatorClientOpt](TransactionHelper.md#readSnapshotTableCommitCoordinatorClientOpt)

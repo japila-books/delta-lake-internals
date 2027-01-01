@@ -11,6 +11,19 @@
 * [DeltaCatalog](DeltaCatalog.md)
 * `DeltaCatalogV1` (V1 legacy implementation)
 
+## Delta Catalog Client { #deltaCatalogClient }
+
+```scala
+deltaCatalogClient: Option[AbstractDeltaCatalogClient]
+```
+
+??? note "Lazy Value"
+    `deltaCatalogClient` is a Scala **lazy value** to guarantee that the code to initialize it is executed once only (when accessed for the first time) and the computed value never changes afterwards.
+
+    Learn more in the [Scala Language Specification]({{ scala.spec }}/05-classes-and-objects.html#lazy).
+
+Only if in [Unity Catalog execution mode](#isUnityCatalog), `deltaCatalogClient` [creates a Delta catalog client](AbstractDeltaCatalogClient.md#fromCatalogOptionsIfEnabled) for this [catalogName](#catalogName) and [catalogOptions](#catalogOptions). Otherwise, `deltaCatalogClient` is undefined (`None`).
+
 ## Catalog-Managed Delta Tables { #unity-catalog }
 
 `AbstractDeltaCatalog` can create [Catalog-Managed Delta Tables](./catalog-managed-tables/index.md) when executed with [Unity Catalog](#isUnityCatalog) installed

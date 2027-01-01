@@ -1,13 +1,13 @@
-# CatalogOwnedTableUtils
+# CatalogManagedTableUtils
 
-## defaultCatalogOwnedEnabled { #defaultCatalogOwnedEnabled }
+## defaultCatalogManagedEnabled { #defaultCatalogManagedEnabled }
 
 ```scala
-defaultCatalogOwnedEnabled(
+defaultCatalogManagedEnabled(
   spark: SparkSession): Boolean
 ```
 
-`defaultCatalogOwnedEnabled` checks whether [CatalogOwnedTableFeature](CatalogOwnedTableFeature.md) is enabled by default using the following configuration property:
+`defaultCatalogManagedEnabled` checks whether [CatalogManagedTableFeature](CatalogManagedTableFeature.md) is enabled by default using the following configuration property:
 
 ```text
 spark.databricks.delta.properties.defaults.feature.catalogManaged
@@ -17,9 +17,9 @@ The value of the configuration property (in the `RuntimeConfig` of the given `Sp
 
 ---
 
-`defaultCatalogOwnedEnabled` is used when:
+`defaultCatalogManagedEnabled` is used when:
 
 * `OptimisticTransactionImpl` is requested to [withGlobalConfigDefaults](../OptimisticTransactionImpl.md#withGlobalConfigDefaults)
 * `CloneTableBase` is requested to [determineTargetProtocol](../commands/clone/CloneTableBase.md#determineTargetProtocol)
 * `CreateDeltaTableCommand` is requested to [handleCreateTable](../commands/create-table/CreateDeltaTableCommand.md#handleCreateTable) and is [executed](../commands/create-table/CreateDeltaTableCommand.md#run)
-* `CatalogOwnedTableUtils` is requested to [shouldEnableCatalogOwned](#shouldEnableCatalogOwned)
+* `CatalogManagedTableUtils` is requested to [shouldEnableCatalogOwned](#shouldEnableCatalogOwned)

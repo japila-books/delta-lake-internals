@@ -1,0 +1,3 @@
+# CatalogManagedTableFeature
+
+`CatalogManagedTableFeature` is...FIXME
