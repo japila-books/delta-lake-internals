@@ -126,6 +126,18 @@ createLogStore(
 
 * `DelegatingLogStore` is requested to [schemeBasedLogStore](#schemeBasedLogStore) and [defaultLogStore](#defaultLogStore)
 
+## supportsNativeS3 { #supportsNativeS3 }
+
+```scala
+supportsNativeS3(
+  path: Path,
+  conf: Configuration): Boolean
+```
+
+`supportsNativeS3` gets the `FileSystem` ([Apache Hadoop]({{ hadoop.api }}/org/apache/hadoop/fs/FileSystem.html)) for the given `path`.
+
+`supportsNativeS3` [checks whether the file system supports native S3 conditional writes](S3LogStore.md#hasNativeWriteCapabilities).
+
 ## Logging
 
 Enable `ALL` logging level for `org.apache.spark.sql.delta.storage.DelegatingLogStore` logger to see what happens inside.
