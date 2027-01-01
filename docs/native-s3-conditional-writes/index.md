@@ -17,4 +17,4 @@ Native S3 Conditional Writes is [enabled by default](../storage/DelegatingLogSto
 ## Learning Resources
 
 1. [Amazon S3 now supports conditional writes](https://aws.amazon.com/about-aws/whats-new/2024/08/amazon-s3-conditional-writes/)
-2. [HADOOP-19256 S3A: Support S3 Conditional Writes](https://issues.apache.org/jira/browse/HADOOP-19256)
+2. [\[HADOOP-19256\] S3A: Support S3 Conditional Writes](https://issues.apache.org/jira/browse/HADOOP-19256)
