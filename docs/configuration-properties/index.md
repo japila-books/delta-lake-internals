@@ -638,6 +638,16 @@ Used when:
 * `OptimisticTransactionImpl` is requested for [checkUnsupportedDataType flag](../OptimisticTransactionImpl.md#checkUnsupportedDataType)
 * `DeltaErrorsBase` is requested to [unsupportedDataTypes](../DeltaErrors.md#unsupportedDataTypes)
 
+### <span id="DELTA_READ_SET_TRANSACTIONS_FROM_CRC"> setTransactionsInCrc.useForReads { #setTransactionsInCrc.useForReads }
+
+**spark.databricks.delta.setTransactionsInCrc.useForReads** (internal) controls whether Delta uses the `setTransactions` from CRC (if available) to speed up `Snapshot.setTransactions` API.
+
+Default: `true`
+
+Used when:
+
+* `SnapshotStateManager` is requested to [setTransactionsIfKnown](../SnapshotStateManager.md#setTransactionsIfKnown)
+
 ### <span id="snapshotIsolation.enabled"><span id="DELTA_SNAPSHOT_ISOLATION"> snapshotIsolation.enabled
 
 **spark.databricks.delta.snapshotIsolation.enabled** (internal) controls whether queries on Delta tables are guaranteed to have snapshot isolation

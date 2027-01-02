@@ -74,10 +74,6 @@
 
 [spark.databricks.delta.merge.materializeSource.rddStorageLevelRetry](index.md#merge.materializeSource.rddStorageLevelRetry)
 
-## merge.materializeSource.rddStorageLevelRetry { #MERGE_MATERIALIZE_SOURCE_RDD_STORAGE_LEVEL_RETRY }
-
-[spark.databricks.delta.merge.materializeSource.rddStorageLevelRetry](index.md#merge.materializeSource.rddStorageLevelRetry)
-
 ## merge.optimizeMatchedOnlyMerge.enabled { #MERGE_MATCHED_ONLY_ENABLED }
 
 [spark.databricks.delta.merge.optimizeMatchedOnlyMerge.enabled](index.md#merge.optimizeMatchedOnlyMerge.enabled)
@@ -101,6 +97,10 @@
 ## schema.removeSparkInternalMetadata { #DELTA_SCHEMA_REMOVE_SPARK_INTERNAL_METADATA }
 
 [spark.databricks.delta.schema.removeSparkInternalMetadata](index.md#schema.removeSparkInternalMetadata)
+
+## setTransactionsInCrc.useForReads { #DELTA_READ_SET_TRANSACTIONS_FROM_CRC }
+
+[spark.databricks.delta.setTransactionsInCrc.useForReads](index.md#setTransactionsInCrc.useForReads)
 
 ## <span id="DELTA_COLLECT_STATS"> stats.collect { #stats.collect }
 

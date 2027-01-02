@@ -1,0 +1,3 @@
+# SnapshotState
+
+`SnapshotState` is...FIXME
