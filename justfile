@@ -4,4 +4,4 @@ default:
 
 [doc('Start Zensical dev server (live reload)')]
 serve *args:
-    uvx zensical serve {{ args }}
+    uv run --no-project --with-requirements requirements.txt zensical serve {{ args }}
